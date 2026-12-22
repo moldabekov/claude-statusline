@@ -8,6 +8,7 @@ status=0
 bash "$ROOT/tests/update-check.test.sh" || status=1
 bash "$ROOT/tests/battery.test.sh" || status=1
 bash "$ROOT/tests/icons.test.sh" || status=1
+bash "$ROOT/tests/cwd.test.sh" || status=1
 bash "$ROOT/tests/fonts.test.sh" || status=1
 bash "$ROOT/tests/install.test.sh" || status=1
 

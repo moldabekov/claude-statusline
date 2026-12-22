@@ -206,8 +206,9 @@ if [ -n "$WORKTREE" ]; then
   WORKTREE_STR=" | $WORKTREE"
 fi
 
-# Tilde contraction
-DIR="${DIR/#$HOME/\~}"
+# Tilde contraction (via a variable: bash 3.2 would print the backslash of a quoted \~)
+TILDE='~'
+DIR="${DIR/#$HOME/$TILDE}"
 
 # Progress bar (10 chars)
 FILLED=$((PCT / 10))
