@@ -206,9 +206,10 @@ if [ -n "$WORKTREE" ]; then
   WORKTREE_STR=" | $WORKTREE"
 fi
 
-# Tilde contraction (via a variable: bash 3.2 would print the backslash of a quoted \~)
+# Tilde contraction, for display only: DIR stays a real path for the file checks below.
+# (The ~ is in a variable because bash 3.2 would print the backslash of a quoted \~)
 TILDE='~'
-DIR="${DIR/#$HOME/$TILDE}"
+DIR_LABEL="${DIR/#$HOME/$TILDE}"
 
 # Progress bar (10 chars)
 FILLED=$((PCT / 10))
@@ -546,7 +547,7 @@ if [ "${STATUSLINE_UPDATE_CHECK:-1}" != "0" ]; then
   UPDATE_STR=$(update_notice "$UPDATE_CACHE" 2>/dev/null)
 fi
 
-echo -e "$(os_icon) ${BLUE}[${RESET}${CYAN}$USER${RESET}${BLUE}@${HOSTNAME:-$(hostname)}]${RESET} ▸ ${YELLOW}$DIR${RESET}${BRANCH_STR}${COMMIT_AGE_STR}${CI_STR}${GIT_DIRTY_STR}${GIT_AHEAD_STR}${GIT_STASH_STR}${WORKTREE_STR}"
+echo -e "$(os_icon) ${BLUE}[${RESET}${CYAN}$USER${RESET}${BLUE}@${HOSTNAME:-$(hostname)}]${RESET} ▸ ${YELLOW}$DIR_LABEL${RESET}${BRANCH_STR}${COMMIT_AGE_STR}${CI_STR}${GIT_DIRTY_STR}${GIT_AHEAD_STR}${GIT_STASH_STR}${WORKTREE_STR}"
 echo -e "${ICON_CONTEXT} ${COLOR}[${BAR}] ${PCT}%${RESET}${LIMITS_STR}${COST_STR}${BURN_STR} | ${ICON_MODEL} $MODEL$EFFORT_STR"
 echo -e "${TIME_STR}${DUR_STR}${HOST_STR}${CACHE_STR}${TOKENS_STR}${ENV_STR}${TMUX_STR}${SSH_STR}${BATTERY_STR}"
 # `if`, not `&&`: an empty notice must not make the script exit non-zero
